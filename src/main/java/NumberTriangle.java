@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -117,21 +118,49 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
+        ArrayList<NumberTriangle> prev = new ArrayList<>();
+        ArrayList<NumberTriangle> curr = new ArrayList<>();
+        String[] line_split;
+        NumberTriangle temp;
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
 
         String line = br.readLine();
+
         while (line != null) {
 
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            // TODO process the line
+            line_split = line.split(" ");
+            if (line_split.length == 1) {
+                top = new NumberTriangle(Integer.parseInt(line_split[0].trim()));
+                prev.add(top);
+            }
+            else {
+                NumberTriangle leftmost = new NumberTriangle(Integer.parseInt(line_split[0].trim()));
+                prev.get(0).left = leftmost;
+                curr.add(leftmost);
 
-            //read the next line
+                int i = 1;
+                while  (i < line_split.length - 1) {
+
+                    temp =  new NumberTriangle(Integer.parseInt(line_split[i].trim()));
+                    curr.add(temp);
+                    prev.get(i-1).right = temp;
+                    prev.get(i).left = temp;
+
+                    i++;
+                }
+                NumberTriangle rightmost = new NumberTriangle(Integer.parseInt(line_split[i].trim()));
+                prev.get(i-1).right = rightmost;
+                curr.add(rightmost);
+                prev = curr;
+                curr = new ArrayList<>();
+
+            }
             line = br.readLine();
         }
         br.close();
